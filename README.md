@@ -392,6 +392,22 @@ python chatbot.py
 python chatbot.py --channel https://kick.com/streamername --messages "Hello everyone!|Great stream"
 ```
 
+### Joining chat waves
+
+The bot also reads the chat. When several different users send the same emote or short word
+(LUL, KEKW, OMEGALUL, `[emote:...]`) within a short window, it sends it too, after a random 1 to 4 second delay.
+
+```ini
+join_trends = true
+join_threshold = 4              # different users needed
+join_window_seconds = 20        # inside this many seconds
+join_cooldown_seconds = 120     # same wave is joined at most once per this time
+join_global_cooldown_seconds = 30
+```
+
+Commands (starting with `!` or `/`), mentions and links are ignored. Set `join_trends = false` to turn it off,
+or leave `messages` empty to use only the wave joining.
+
 Notes:
 * Several messages separated by `|` are picked at random, never the same one twice in a row.
 * The interval is random inside the range to look natural.
