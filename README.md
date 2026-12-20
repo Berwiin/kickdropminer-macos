@@ -1,4 +1,8 @@
-# **KickDropMiner — Web UI Edition**
+# **KickDropMiner for macOS**
+
+> **macOS fork** of [Abolfazl74/kickdropminer](https://github.com/Abolfazl74/kickdropminer) by Berwiin.
+> Adds a one command launcher for Mac (`start_mac.sh`) that keeps the Mac awake while farming.
+> Jump to [macOS Usage](#macos-usage). All credit for the miner goes to the original author.
 
 KickDropMiner automatically watches Kick livestreams and claims Drops for you.
 This fully refactored miner provides a clean, modern Web UI where you can run, control, and monitor farming directly in your browser.
@@ -99,8 +103,8 @@ Without Homebrew, download Python from https://www.python.org/downloads/macos/.
 ### 2. Download and start
 
 ```sh
-git clone https://github.com/Berwiin/kickdropminer
-cd kickdropminer
+git clone https://github.com/Berwiin/kickdropminer-macos
+cd kickdropminer-macos
 ./start_mac.sh
 ```
 
