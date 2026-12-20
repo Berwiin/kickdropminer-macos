@@ -365,35 +365,3 @@ This project is fully refactored and independent.
 Inspired by and thanks to:
 
 [https://github.com/PBA4EVSKY/kickautodrops](https://github.com/PBA4EVSKY/kickautodrops)
-
----
-
-# Chat Bot (auto message while the streamer is live)
-
-`chatbot.py` posts a preset message into a streamer's Kick chat every 5 to 10 minutes,
-and only while that streamer is live. When the stream ends it pauses, when it starts again it resumes.
-It uses the same `cookies.txt` as the miner, so connect your account first.
-
-Set it in `config.ini`:
-
-```ini
-[chat]
-channel = https://kick.com/streamername
-messages = Hello everyone! | Great stream | Have a nice night
-min_minutes = 5
-max_minutes = 10
-```
-
-Run it (can run next to the miner, in a second terminal or service):
-
-```sh
-python chatbot.py
-# or without editing config.ini
-python chatbot.py --channel https://kick.com/streamername --messages "Hello everyone!|Great stream"
-```
-
-Notes:
-* Several messages separated by `|` are picked at random, never the same one twice in a row.
-* The interval is random inside the range to look natural.
-* Kick may reject messages if the channel has slow mode, follower only chat, or you are timed out. The bot logs the HTTP status and retries after 2 minutes.
-* Automatic messages can break the channel rules or the Kick terms, use it at your own risk.
