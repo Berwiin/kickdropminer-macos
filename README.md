@@ -87,7 +87,7 @@ No Python · No installation · No manual `cookies.txt`.
 
 # macOS Usage
 
-Works on macOS (Apple Silicon and Intel) with Python 3.10 or newer.
+Works on macOS (Apple Silicon and Intel) with Python 3.9 or newer, including the Python that comes with macOS.
 
 ### 1. Install Python (once)
 
@@ -108,6 +108,10 @@ cd kickdropminer
 on `http://127.0.0.1:8080` (only reachable from this Mac). The browser opens automatically.
 If the file is not executable, run `chmod +x start_mac.sh` first.
 
+On the first start the Terminal prints **Your WebUI password is: ...**. You need it to log in to the Web UI.
+It is also saved in `config.ini` under `[webui]` if you lose it.
+Next time just run `./start_mac.sh` again from the same folder.
+
 ### 3. Sign in to Kick
 
 Use **Connect Account** in the Web UI and paste your cookies (see [Exporting Cookies](#exporting-cookies)).
@@ -119,8 +123,9 @@ so export the cookies from one of the other browsers.
 The launcher runs the miner under `caffeinate`, which stops the Mac from idle sleeping while it runs.
 Also note:
 * Keep the Mac plugged in and the lid open. A closed lid on battery puts the Mac to sleep.
-* Do not close the Terminal window. To keep it in the background, run `./start_mac.sh` inside `tmux` or `screen`.
-* In System Settings, Battery (or Energy), turn on "Prevent automatic sleeping on power adapter when the display is off".
+* Do not close the Terminal window. To keep it running after closing Terminal, install tmux (`brew install tmux`) and start the miner inside it.
+* MacBook: System Settings, Battery, Options, turn on "Prevent automatic sleeping on power adapter when the display is off".
+* Mac mini / iMac: System Settings, Energy, turn on "Prevent automatic sleeping when the display is off".
 
 ### macOS build (optional single binary)
 
