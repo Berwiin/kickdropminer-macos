@@ -382,7 +382,9 @@ def check_streamer():
     return jsonify(info)
 
 if __name__ == "__main__":
-    HOST = os.environ.get('KDM_HOST', '0.0.0.0')
+    # On a Mac (usually a laptop on a shared Wi-Fi) listen only on this computer by default.
+    # Servers and other systems keep 0.0.0.0. Override anytime with KDM_HOST.
+    HOST = os.environ.get('KDM_HOST', '127.0.0.1' if sys.platform == 'darwin' else '0.0.0.0')
     PORT = int(os.environ.get('KDM_PORT', '8080'))
     frozen = getattr(sys, "frozen", False)
     _open_browser_later(HOST, PORT, delay=1.0)

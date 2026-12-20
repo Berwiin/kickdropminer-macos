@@ -72,6 +72,7 @@ No Python · No installation · No manual `cookies.txt`.
 # 📚 **Table of Contents**
 
 * [Windows Usage](#-simplest-usage-windows-package)
+* [macOS Usage](#macos-usage)
 * [Linux & Python Usage](#linux--python-usage)
 * [Virtual Environment Setup](#virtual-environment-setup)
 * [Exporting Cookies](#exporting-cookies)
@@ -81,6 +82,64 @@ No Python · No installation · No manual `cookies.txt`.
 * [Build Guide](#build-guide)
 * [Troubleshooting](#troubleshooting)
 * [Security & Credits](#security--credits)
+
+---
+
+# macOS Usage
+
+Works on macOS (Apple Silicon and Intel) with Python 3.10 or newer.
+
+### 1. Install Python (once)
+
+```sh
+brew install python
+```
+Without Homebrew, download Python from https://www.python.org/downloads/macos/.
+
+### 2. Download and start
+
+```sh
+git clone https://github.com/Berwiin/kickdropminer
+cd kickdropminer
+./start_mac.sh
+```
+
+`start_mac.sh` creates the virtual environment, installs the dependencies and starts the Web UI
+on `http://127.0.0.1:8080` (only reachable from this Mac). The browser opens automatically.
+If the file is not executable, run `chmod +x start_mac.sh` first.
+
+### 3. Sign in to Kick
+
+Use **Connect Account** in the Web UI and paste your cookies (see [Exporting Cookies](#exporting-cookies)).
+The cookie extension works in Chrome, Brave, Edge and Firefox. Safari is not supported by it,
+so export the cookies from one of the other browsers.
+
+### 4. Keep the Mac awake
+
+The launcher runs the miner under `caffeinate`, which stops the Mac from idle sleeping while it runs.
+Also note:
+* Keep the Mac plugged in and the lid open. A closed lid on battery puts the Mac to sleep.
+* Do not close the Terminal window. To keep it in the background, run `./start_mac.sh` inside `tmux` or `screen`.
+* In System Settings, Battery (or Energy), turn on "Prevent automatic sleeping on power adapter when the display is off".
+
+### macOS build (optional single binary)
+
+```sh
+source .venv/bin/activate
+pip install pyinstaller
+pyinstaller --onefile --name KickDropMiner --clean \
+  --add-data "webui/templates:templates" \
+  --add-data "webui/static:static" \
+  --add-data "webui/logpipe.py:webui" \
+  --add-data "locales:locales" \
+  --add-data "core:core" \
+  --add-data "farmer.py:." \
+  --add-data "worker.py:." \
+  --add-data "example_config.ini:." \
+  --collect-all curl_cffi \
+  webui/app.py
+```
+The result is `dist/KickDropMiner`. If macOS blocks it, right click it, choose Open, and confirm.
 
 ---
 
